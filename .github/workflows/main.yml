@@ -29,15 +29,15 @@ jobs:
           extensions: curl, mbstring, dom, libxml
           coverage: none
 
-      - name: Lint docvan.php
-        run: php -l docvan.php
+      - name: Lint index.php
+        run: php -l index.php
 
       - name: Start PHP built-in server
         run: |
           php -S 127.0.0.1:8080 -t . > php-server.log 2>&1 &
           echo $! > php-server.pid
           for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:8080/docvan.php -o /tmp/index.html; then
+            if curl -fsS http://127.0.0.1:8080/index.php -o /tmp/index.html; then
               echo "Server is up"
               exit 0
             fi
@@ -53,7 +53,7 @@ jobs:
       - name: Check API endpoints
         run: |
           set -euo pipefail
-          base="http://127.0.0.1:8080/docvan.php"
+          base="http://127.0.0.1:8080/index.php"
 
           # article: private/invalid URL must fail gracefully with ok=false
           curl -fsS "$base?action=article&url=http%3A%2F%2F127.0.0.1%2F" | tee /tmp/article.json
